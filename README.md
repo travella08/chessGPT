@@ -2,7 +2,7 @@
 
 A transformer built from scratch that learns chess purely from the text of games.
 
-The model reads moves like `e4 e5 Nf3` and predicts what comes next. It is never told the rules and has no board or search. The main question is how much of chess it picks up anyway, measured by how often the moves it plays are legal.
+The model reads moves like `e4 e5 Nf3` and predicts what comes next. It's never told the rules of chess and has no board or search. The model is benchmarked based on how often its moves are legal.
 
 **Status:** in progress. The autograd engine and MLP come first, then the transformer, then training on [Lichess games](https://database.lichess.org/).
 

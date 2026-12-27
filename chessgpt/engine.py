@@ -24,15 +24,39 @@ class Value:
 
     def __add__(self, other):
         """self + other, where other is a Value or a plain number."""
-        raise NotImplementedError
+        if not isinstance(other, Value):
+            other = Value(other)
+        out = Value(self.data + other.data, (self, other), "+")
+
+        def _backward():
+            self.grad += out.grad
+            other.grad += out.grad
+
+        out._backward = _backward
+        return out
 
     def __mul__(self, other):
         """self * other, where other is a Value or a plain number."""
-        raise NotImplementedError
+        if not isinstance(other, Value):
+            other = Value(other)
+        out = Value(self.data * other.data, (self, other), "*")
+
+        def _backward():
+            self.grad += other.data * out.grad
+            other.grad += self.data * out.grad
+
+        out._backward = _backward
+        return out
 
     def __pow__(self, k):
         """self ** k, where k is a plain int or float (not a Value)."""
-        raise NotImplementedError
+        out = Value(self.data ** k, (self,), "**")
+
+        def _backward():
+            self.grad += k*self.data**(k-1) * out.grad
+
+        out._backward = _backward
+        return out
 
     def exp(self):
         """e ** self"""

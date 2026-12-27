@@ -14,7 +14,7 @@ def test_neuron():
 
 def test_layer():
     assert len(Layer(3, 4)([1.0, 2.0, 3.0])) == 4
-    assert isinstance(Layer(3, 1)([1.0, 2.0, 3.0]), Value)
+    assert len(Layer(3, 1)([1.0, 2.0, 3.0])) == 1
     assert len(Layer(3, 4).parameters()) == 16
 
 
@@ -26,7 +26,7 @@ def test_mlp_parameter_count():
 def test_every_parameter_gets_a_gradient():
     random.seed(0)
     m = MLP(3, [4, 4, 1])
-    m([1.0, -2.0, 0.5]).backward()
+    m([1.0, -2.0, 0.5])[0].backward()
     assert all(p.grad != 0 for p in m.parameters())
 
 
@@ -38,4 +38,4 @@ def test_training_fits_four_points():
     losses = train(model, xs, ys, lr=0.05, epochs=200)
     assert len(losses) == 200
     assert losses[-1] < 0.05
-    assert all((model(x).data > 0) == (y > 0) for x, y in zip(xs, ys))
+    assert all((model(x)[0].data > 0) == (y > 0) for x, y in zip(xs, ys))

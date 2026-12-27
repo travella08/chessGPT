@@ -60,16 +60,37 @@ class Value:
 
     def exp(self):
         """e ** self"""
-        raise NotImplementedError
+        out = Value(math.exp(self.data), (self,), "exp")
+
+        def _backward():
+            self.grad += math.exp(self.data) * out.grad
+
+        out._backward = _backward
+        return out
 
     def tanh(self):
         """tanh(self)"""
-        raise NotImplementedError
+        out = Value(math.tanh(self.data), (self,), "tanh")
 
+        def _backward():
+            self.grad += (1-math.tanh(self.data)**2) * out.grad
+        out._backward = _backward
+        return out
+    
     def backward(self):
         """Backpropagate from self, filling in .grad for every Value it depends on."""
-        raise NotImplementedError
-
+        order = []  
+        visited = set()
+        def visit(v):
+            if v not in visited:
+                visited.add(v)
+                for node in v._prev:
+                    visit(node)
+                order.append(v)
+        visit(self)
+        self.grad = 1.0
+        for n in reversed(order):
+            n._backward()
     def __neg__(self):
         return self * -1
 

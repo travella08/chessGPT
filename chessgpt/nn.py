@@ -86,4 +86,20 @@ def train(model, xs, ys, lr=0.05, epochs=100):
     Returns:
         list of the loss (plain floats) at each step
     """
-    raise NotImplementedError
+    losses = []
+    for epoch in range(epochs):
+        loss = 0
+        for x, y in zip(xs, ys):
+            pred = model(x)[0]
+            loss += (pred - y)**2
+
+        for p in model.parameters():
+            p.grad = 0.0
+
+        loss.backward()
+
+        for p in model.parameters():
+            p.data -= lr * p.grad
+
+        losses.append(loss.data)
+    return losses

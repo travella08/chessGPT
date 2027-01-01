@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "A transformer that learns chess from game text, built from scratch"
 readme = "README.md"
 requires-python = ">=3.10"
+dependencies = ["torch", "numpy", "zstandard", "matplotlib"]
 
 [project.optional-dependencies]
 dev = ["pytest"]

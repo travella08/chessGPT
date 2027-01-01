@@ -12,7 +12,10 @@ The model reads moves like `e4 e5 Nf3` and predicts what comes next. It's never 
 chessgpt/
   engine.py    scalar autograd: Value and backpropagation
   nn.py        Neuron, Layer, MLP and a gradient descent loop
-tests/         gradients checked against finite differences
+  data.py      Lichess PGN to move text, vocabulary and batches
+  bigram.py    bigram baseline, by counting and as a one-layer network
+  model.py     the GPT: attention, transformer blocks, generation
+tests/
 ```
 
 ## Setup
@@ -20,6 +23,16 @@ tests/         gradients checked against finite differences
 ```bash
 pip install -e ".[dev]"
 pytest
+```
+
+## Data
+
+One early month of rated Lichess games is enough to start with:
+
+```bash
+mkdir -p data
+curl -L -o data/lichess.pgn.zst https://database.lichess.org/standard/lichess_db_standard_rated_2013-01.pgn.zst
+python -m chessgpt.data data/lichess.pgn.zst
 ```
 
 ## Credits
